@@ -4,3 +4,10 @@ The simple way to use
 var rng = new Xoroshiro128plus();
 var randomInt = rng.NextInt();
 ```
+
+OR
+
+```C#
+IRNG rng = new Xoroshiro128plus();
+var randomInt = rng.NextInt();
+```

@@ -127,3 +127,12 @@ Return random number between `lower` and `upper`.
 
 # Extra Method
 **This method only exist in `Random32` and `Random64` only**
+
+* [Choice<T>(T[] items)](#ChoiceTT-items)
+* [Choice<T>(T[] items, int count)](#ChoiceTT-items-int-count)
+
+## Choice<T>(T[] items)
+Return a random element from the given sets.
+
+## Choice<T>(T[] items, int count)
+Return multiple random element from the given sets.

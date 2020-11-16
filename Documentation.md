@@ -5,7 +5,7 @@ All RNG's can be divided into 2, based on internal state:
 * **Random 32-bit**
 * **Random 64-bit**
 
-Here's the struture:
+Here's the structure:
 * IRNG
   * Random32
     * rng 32 bit

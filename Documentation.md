@@ -25,6 +25,8 @@ Here's the structure:
 * [NextLong(ulong lower, ulong upper)](#NextLongulong-lower-ulong-upper)
 * [NextDouble()](#NextDouble)
 * [NextDouble(double lower, double upper)](#NextDoubledouble-lower-double-upper)
+* [Choice<T>(T[] items)](#ChoiceT-items)
+* [Choice<T>(T[] items, int count)](#ChoiceT-items-int-select)
 
 ## AlgorithmName()
 Return the name of the algorithm this RNG implements.
@@ -53,7 +55,7 @@ Return random number between `lower` and `upper` but the value must be in range 
     The upper bound or maximal value to generate.
 
 ### Exception
-* ArgumentException
+* ArgumentOutOfRangeException
   
   The lower bound must not be greater than or equal to the upper bound.
 
@@ -64,7 +66,11 @@ Return array of bytes with length as requested.
 * length
   
   Requested size or length of array.
- 
+### 
+* ArgumentOutOfRangeException
+
+  The requested output size can't lower than or equal to 0.
+
 ## NextInt()
 Return a 32-bit unsigned integer.
 
@@ -81,7 +87,7 @@ Return random number between `lower` and `upper` but the value must be in range 
     The upper bound or maximal value to generate.
 
 ### Exception
-* ArgumentException
+* ArgumentOutOfRangeException
   
   The lower bound must not be greater than or equal to the upper bound.
 
@@ -101,7 +107,7 @@ Return random number between `lower` and `upper` but the value must be in range 
     The upper bound or maximal value to generate.
 
 ### Exception
-* ArgumentException
+* ArgumentOutOfRangeException
   
   The lower bound must not be greater than or equal to the upper bound.
 
@@ -121,18 +127,31 @@ Return random number between `lower` and `upper`.
     The upper bound or maximal value to generate.
 
 ### Exception
-* ArgumentException
+* ArgumentOutOfRangeException
   
   The lower bound must not be greater than or equal to the upper bound.
 
-# Extra Method
-**This method only exist in `Random32` and `Random64` only**
-
-* [Choice<T>(T[] items)](#ChoiceTT-items)
-* [Choice<T>(T[] items, int count)](#ChoiceTT-items-int-count)
-
-## Choice<T>(T[] items)
+## Choice(T[] items)
 Return a random element from the given sets.
 
-## Choice<T>(T[] items, int count)
+### Parameter
+  * items 
+
+    Set of items to choose.
+
+## Choice(T[] items, int select)
 Return multiple random element from the given sets.
+
+### Parameter
+  * items 
+
+    Set of items to choose.
+   
+  * select
+    
+    The desired amount to select.
+
+### Exception
+* ArgumentOutOfRangeException
+  * The number of elements to be retrieved is negative or less than 1.
+  * The number of elements to be retrieved exceeds the items size.  	

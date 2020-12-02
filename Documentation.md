@@ -1,16 +1,17 @@
 # Overview
 All **PRNG** or **RNG** have implement interface `IRNG`.
 
-All RNG's can be divided into 2, based on internal state:
+All RNG's can be divided into 2, based on default output:
 * **Random 32-bit**
 * **Random 64-bit**
 
 Here's the structure:
 * IRNG
-  * Random32
-    * rng 32 bit
-  * Random64
-    * rng 64 bit
+  * Random
+    * Random32
+      * rng 32 bit
+    * Random64
+      * rng 64 bit
 
 # Here's list of method you can use.
 * [AlgorithmName()](#AlgorithmName)
@@ -26,7 +27,9 @@ Here's the structure:
 * [NextDouble()](#NextDouble)
 * [NextDouble(double lower, double upper)](#NextDoubledouble-lower-double-upper)
 * [Choice<T>(T[] items)](#ChoiceT-items)
-* [Choice<T>(T[] items, int count)](#ChoiceT-items-int-select)
+* [Choice<T>(T[] items, int select)](#ChoiceT-items-int-select)
+* [Sample<T>(T[] items, int k)](#SampleT-items-int-k)
+* [Shuffle<T>(T[] items)](#ShuffleT-items)
 
 ## AlgorithmName()
 Return the name of the algorithm this RNG implements.
@@ -152,6 +155,41 @@ Return multiple random element from the given sets.
     The desired amount to select.
 
 ### Exception
+* ArgumentNullException
+  * The items is null, empty or not initialized. 
 * ArgumentOutOfRangeException
   * The number of elements to be retrieved is negative or less than 1.
   * The number of elements to be retrieved exceeds the items size.  	
+
+
+## Sample<T>(T[] items, int k);
+Select multiple distinct item from the sets.
+
+### Parameter
+  * items 
+
+    Set of items to choose.
+   
+  * k
+    
+    The desired amount to select.
+
+### Exception
+* ArgumentNullException
+  * The items is null, empty or not initialized. 
+* ArgumentOutOfRangeException
+  * The number of elements to be retrieved is negative or less than 1.
+  * The number of elements to be retrieved exceeds the items size.  	
+
+
+## Shuffle<T>(T[] items);
+Shuffle items with Fisher-Yates shuffle.
+
+### Parameter
+  * items 
+
+    Set of items to choose.
+
+### Exception
+* ArgumentNullException
+  * The items is null, empty or not initialized. 

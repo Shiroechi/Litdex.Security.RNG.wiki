@@ -20,7 +20,6 @@ public class LitdexRNG : Random64
 ```
 
 ## 3. Add constructor and or destructor.
-public class JSF32 : Random32
 
 ```C#
 public class LitdexRNG : Random64

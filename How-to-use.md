@@ -24,11 +24,10 @@ var randomUlong = rng.NextLong();
 # Get a random choice
 
 ```C#
-
 var items = int[] { 1, 2, 3, 4, 5 };
 
 IRNG rng = new Xoroshiro128plus();
-rng.Choice(items, 2);
+rng.Choice(items, 2); // select 2 numbers (elements) from items array.
 ```
 OR 
 
@@ -36,7 +35,7 @@ OR
 var items = int[] { 1, 2, 3, 4, 5 };
 
 IRNG rng = new Xoroshiro128plus();
-rng.Choice(items);
+rng.Choice(items); // select only 1 number (element) from items array.
 ```
 
 # Get a *k* distinct element from the array
